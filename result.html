@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .success-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+            text-align: right;
+        }
+        .workout-details {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+        .workout-details strong {
+            color: #2e7d32;
+        }
+        .cost-highlight {
+            color: #d32f2f;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .final-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            font-size: 16px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome Message</h1>
+        
+        <div class="success-message">
+            ✅ Registration Successful
+        </div>
+        
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Person Name:</span>
+                <span class="info-value">{{ person_name }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Selected Goal:</span>
+                <span class="info-value">{{ goal }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Assigned Workout Plan:</span>
+                <span class="info-value"><strong>{{ activity }}</strong></span>
+            </div>
+            
+            <div class="workout-details">
+                <strong>Workout Details:</strong><br>
+                Cardio: {{ cardio_detail }}<br>
+                Weight Training: {{ weight_detail }}
+            </div>
+            
+            <div class="info-row" style="margin-top: 15px;">
+                <span class="info-label">Plan Cost:</span>
+                <span class="info-value cost-highlight">₹{{ "%.2f"|format(cost) }}</span>
+            </div>
+        </div>
+        
+        <div class="final-message">
+            💪 Stay Consistent & Strong
+        </div>
+    </div>
+</body>
+</html>

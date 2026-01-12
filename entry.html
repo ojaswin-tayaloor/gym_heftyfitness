@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - FitZone Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+        /* Left Panel */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            overflow-y: auto;
+            position: relative;
+            min-height: 100vh;
+        }
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        .left-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-image {
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .image-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .headline {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .tagline {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        .features-list {
+            list-style: none;
+        }
+        .features-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        .features-list li::before {
+            content: '✓';
+            margin-right: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .branches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .branch-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        .discounts {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .discount-item {
+            padding: 12px 0;
+            font-size: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .discount-item:last-child {
+            border-bottom: none;
+        }
+        .testimonials {
+            font-style: italic;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .testimonial {
+            padding: 10px 0;
+            border-left: 3px solid rgba(255,255,255,0.5);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        /* Right Panel */
+        .right-panel {
+            flex: 0 0 450px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+        .entry-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .entry-header {
+            margin-bottom: 40px;
+        }
+        .entry-header .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        .entry-header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .entry-header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            color: white;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+        }
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        /* Responsive */
+        @media (max-width: 968px) {
+            body {
+                flex-direction: column;
+            }
+            .left-panel {
+                min-height: auto;
+                padding: 40px 30px;
+            }
+            .right-panel {
+                flex: 1;
+            }
+        }
+        @media (max-width: 600px) {
+            .headline {
+                font-size: 32px;
+            }
+            .tagline {
+                font-size: 16px;
+            }
+            .hero-image {
+                font-size: 80px;
+            }
+            .entry-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Panel -->
+    <div class="left-panel">
+        <div class="left-content">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&q=80" alt="Modern Gym Facility">
+            </div>
+            <h1 class="headline">Welcome to FitZone Gym<br>— The Best Gym in Your City</h1>
+            <p class="tagline">Affordable. Effective. Loved by Thousands.</p>
+            
+            <div class="section">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="image-grid">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="Gym Equipment">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&q=80" alt="Gym Training Area">
+                </div>
+                <ul class="features-list">
+                    <li>24/7 Access</li>
+                    <li>Certified Personal Trainers</li>
+                    <li>State-of-the-Art Equipment</li>
+                    <li>Group Classes & Yoga</li>
+                    <li>Nutritional Advice</li>
+                    <li>Friendly Community Atmosphere</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Our Branches</h2>
+                <div class="branches">
+                    <span class="branch-tag">Central London</span>
+                    <span class="branch-tag">West End</span>
+                    <span class="branch-tag">East Side</span>
+                    <span class="branch-tag">South Park</span>
+                    <span class="branch-tag">North Quarter</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Exclusive Discounts</h2>
+                <div class="discounts">
+                    <div class="discount-item">🔥 New Member Special: Up to 50% OFF on 3-month plans</div>
+                    <div class="discount-item">💥 Student Discount: Extra 15% OFF</div>
+                    <div class="discount-item">🎉 Family Packages Available: Save up to 25%</div>
+                    <div class="discount-item">🏆 Refer a Friend: Get 1 month FREE</div>
+                    <div class="discount-item">💳 Seasonal Offers: Check our latest deals!</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">What Our Members Say</h2>
+                <div class="testimonials">
+                    <div class="testimonial">"Best gym experience ever!" – Sarah M.</div>
+                    <div class="testimonial">"Affordable & professional trainers." – John D.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Panel -->
+    <div class="right-panel">
+        <div class="entry-container">
+            <div class="entry-header">
+                <div class="logo">💪</div>
+                <h1>FitZone Gym</h1>
+                <p>Transform Your Body, Transform Your Life</p>
+            </div>
+            
+            <div class="button-container">
+                <a href="{{ url_for('signup') }}" class="btn btn-primary">Sign Up</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Log In</a>
+            </div>
+            
+            <div class="footer">
+                <a href="#privacy">Privacy Policy</a> |
+                <a href="#terms">Terms & Conditions</a><br>
+                <p style="margin-top: 10px;">📞 +1 (555) 123-4567 | 📧 info@fitzonegym.com</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

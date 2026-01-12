@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmation - Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .success-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+            text-align: right;
+        }
+        .workout-details {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+        .workout-details strong {
+            color: #2e7d32;
+            font-size: 16px;
+        }
+        .subscription-details {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #2196f3;
+        }
+        .cost-highlight {
+            color: #d32f2f;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .final-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            font-size: 18px;
+            color: #856404;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-message">
+            ✅ Registration Successful
+        </div>
+        
+        <h1>Welcome to FitZone Gym!</h1>
+        
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Person Name:</span>
+                <span class="info-value">{{ registration.person_name }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Selected Goal:</span>
+                <span class="info-value">{{ registration.plan }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Assigned Workout Plan:</span>
+                <span class="info-value"><strong>{{ registration.activity }}</strong></span>
+            </div>
+            
+            <div class="workout-details">
+                <strong>Workout Details:</strong><br>
+                Cardio: {{ cardio_detail }}<br>
+                Weight Training: {{ weight_detail }}
+            </div>
+        </div>
+        
+        <div class="subscription-details">
+            <h3 style="color: #1976d2; margin-bottom: 15px;">Subscription Details</h3>
+            <div class="info-row">
+                <span class="info-label">Plan Cost:</span>
+                <span class="info-value cost-highlight">₹{{ "%.2f"|format(registration.cost) }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Start Date:</span>
+                <span class="info-value">{{ registration.registration_date.split()[0] }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Plan Duration:</span>
+                <span class="info-value">{{ registration.plan_duration }} days</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Days Used:</span>
+                <span class="info-value">{{ days_used }} days</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Remaining Days:</span>
+                <span class="info-value" style="color: #2e7d32; font-weight: 600;">{{ remaining_days }} days</span>
+            </div>
+        </div>
+        
+        <div class="final-message">
+            💪 Stay Consistent & Strong
+        </div>
+    </div>
+</body>
+</html>
